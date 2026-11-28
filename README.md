@@ -1,6 +1,6 @@
-# B1GZERAA Mecha — Protótipo jogável (Minecraft 1.20.1 / Forge 47)
+# B1GZERAA Mecha — Minecraft 1.20.1 / Forge 47
 
-**Código-fonte v0.1.1.** Este protótipo adiciona comandos de transformação e disparo, com efeitos de mobilidade/resistência e ataques server-side. Ainda não possui modelo 3D personalizado: a transformação atual é mecânica (efeitos), não uma troca visual de skin.
+**Código-fonte v0.1.2.** Esta atualização reorganiza a renderização da armadura para usar as partes animadas do modelo do jogador. Capacete acompanha a cabeça; peitoral acompanha o tronco; ombreiras/braços e placas das pernas acompanham os respectivos membros. Isso é uma armadura 3D sobreposta ao jogador, não uma substituição completa da skin por uma entidade robô independente.
 
 ## Controles padrão
 - **R** — ativar/desativar modo Mecha (resistência, velocidade e salto)
@@ -8,29 +8,31 @@
 - **H** — míssil (bola de fogo; recarga de 40 ticks)
 - Controles podem ser remapeados nas configurações do Minecraft.
 
-Armas só funcionam enquanto o modo Mecha está ativado. Os cooldowns são verificados no servidor para evitar spam.
+Armas só funcionam enquanto o modo Mecha está ativado. Os cooldowns são verificados no servidor.
 
-## Requisitos de compilação
+## Requisitos
 - Minecraft Java **1.20.1**
 - Minecraft Forge **47.4.29**
 - JDK **17**
-- Gradle compatível com ForgeGradle 6 (o wrapper ainda não está incluído neste pacote)
+- Gradle compatível com ForgeGradle 6
 
-## Compilar o JAR
-1. Instale JDK 17 e Gradle (ou abra o projeto num IDE que configure Gradle).
-2. Na pasta do projeto, execute `gradle build`.
-3. O arquivo mod será criado em `build/libs/`.
-4. Copie o `.jar` para `%appdata%\.minecraft\mods` e inicie o perfil Forge 1.20.1.
+## Compilar
+Na pasta do projeto, execute:
+```powershell
+C:\Gradle\gradle-8.8\bin\gradle.bat clean build
+```
+O JAR será criado em `build/libs/`. Copie o JAR para a pasta `mods` da instância Forge 1.20.1.
 
 ## Estado do projeto
-- [x] Projeto Forge e metadados do mod
+- [x] Projeto Forge e metadados
 - [x] Packet client/server para ações
 - [x] Teclas configuráveis (R/G/H)
-- [x] Ativar/desativar modo de combate
-- [x] Canhão e míssil protótipos
+- [x] Modo de combate e efeitos
+- [x] Protótipos de canhão e míssil
 - [x] Cooldowns server-side
-- [ ] Modelo 3D / renderização do robô e animação de transformação
+- [x] Armadura 3D sobreposta e vinculada às partes animadas do jogador (código atualizado; requer teste no jogo)
+- [ ] Transformação animada completa e substituição do jogador por um robô independente
 - [ ] HUD de energia/munição
-- [ ] Armas próprias, efeitos sonoros, voo e crafting
+- [ ] Armas/modelos próprios, efeitos sonoros, voo e crafting
 
-**Nota de compilação:** o pacote é código-fonte. A compilação não foi executada neste ambiente, pois Gradle não está instalado e o ambiente está sem acesso à rede para baixar o Gradle/Forge. A correção de registro das teclas foi aplicada, mas ainda precisa ser validada no Forge/JDK 17.
+**Importante:** esta é uma atualização do código-fonte. A compilação e o teste em Minecraft/Forge ainda precisam ser feitos no computador de desenvolvimento; não foi gerado um JAR testado nesta atualização.
