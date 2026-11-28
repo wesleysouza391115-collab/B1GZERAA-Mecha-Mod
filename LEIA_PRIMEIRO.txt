@@ -1,0 +1,16 @@
+B1GZERAA MECHA - INSTRUCOES SIMPLES (Windows 11)
+
+1) Extraia todo o ZIP para uma pasta facil, como a Area de Trabalho.
+2) De dois cliques em 01_PREPARAR_AMBIENTE.bat.
+3) Aguarde instalar Java 17 e Gradle. Pode aparecer uma janela pedindo permissao.
+4) Quando terminar, feche a janela.
+5) De dois cliques em 02_COMPILAR_MOD.bat.
+6) Na primeira compilacao, mantenha a internet ligada e aguarde. O Gradle baixa as dependencias do Forge.
+7) Se der erro, tire uma foto da tela e envie no ChatGPT.
+
+IMPORTANTE:
+- Este pacote e o codigo-fonte, nao um JAR pronto.
+- O script usa o WinGet do Windows 11.
+- A compilacao exige internet na primeira vez.
+- O mod ainda e um prototipo: a transformacao atual aplica efeitos, ainda nao troca o modelo do jogador por um robo 3D.
+- O projeto ainda precisa ser compilado e testado no seu computador antes de instalar no Minecraft.
