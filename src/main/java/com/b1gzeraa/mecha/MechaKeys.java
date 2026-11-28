@@ -8,7 +8,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFW;\nimport com.b1gzeraa.mecha.client.MechaClientState;\nimport net.minecraft.client.Minecraft;
 
 @Mod.EventBusSubscriber(modid = MechaMod.MOD_ID, value = Dist.CLIENT)
 public final class MechaKeys {
@@ -33,7 +33,7 @@ public final class MechaKeys {
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
-        if (TRANSFORM != null && TRANSFORM.consumeClick()) MechaNetwork.sendAction((byte) 0);
+        if (TRANSFORM != null && TRANSFORM.consumeClick()) {\n            if (Minecraft.getInstance().player != null) MechaClientState.toggle(Minecraft.getInstance().player.getUUID());\n            MechaNetwork.sendAction((byte) 0);\n        }
         if (CANNON != null && CANNON.consumeClick()) MechaNetwork.sendAction((byte) 1);
         if (MISSILE != null && MISSILE.consumeClick()) MechaNetwork.sendAction((byte) 2);
     }
