@@ -1,14 +1,16 @@
 # B1GZERAA Mecha — Minecraft 1.20.1 / Forge 47
 
-**Código-fonte v0.1.2.** Esta atualização reorganiza a renderização da armadura para usar as partes animadas do modelo do jogador. Capacete acompanha a cabeça; peitoral acompanha o tronco; ombreiras/braços e placas das pernas acompanham os respectivos membros. Isso é uma armadura 3D sobreposta ao jogador, não uma substituição completa da skin por uma entidade robô independente.
+**Código-fonte v0.2.0.** Esta versão amplia o conjunto visual para formar um mecha de combate preto e vermelho, com silhueta mais larga, cabeça blindada, visor vermelho, peitoral reforçado, mochila de energia, ombreiras, braços e pernas maiores. As peças continuam vinculadas às partes animadas do jogador, então acompanham os movimentos da cabeça, braços e pernas.
+
+**Nota técnica:** nesta etapa o robô é renderizado sobre o jogador em escala ampliada; ainda não é uma entidade independente que anda separada do jogador. A substituição completa por uma entidade própria e a animação de transformação ficam para uma próxima etapa.
 
 ## Controles padrão
-- **R** — ativar/desativar modo Mecha (resistência, velocidade e salto)
-- **G** — canhão (projétil de flecha; recarga de 8 ticks)
+- **R** — ativar/desativar modo Mecha
+- **G** — canhão (projétil; recarga de 8 ticks)
 - **H** — míssil (bola de fogo; recarga de 40 ticks)
 - Controles podem ser remapeados nas configurações do Minecraft.
 
-Armas só funcionam enquanto o modo Mecha está ativado. Os cooldowns são verificados no servidor.
+As armas só funcionam enquanto o modo Mecha está ativado. Os cooldowns são verificados no servidor.
 
 ## Requisitos
 - Minecraft Java **1.20.1**
@@ -30,9 +32,9 @@ O JAR será criado em `build/libs/`. Copie o JAR para a pasta `mods` da instânc
 - [x] Modo de combate e efeitos
 - [x] Protótipos de canhão e míssil
 - [x] Cooldowns server-side
-- [x] Armadura 3D sobreposta e vinculada às partes animadas do jogador (código atualizado; requer teste no jogo)
-- [ ] Transformação animada completa e substituição do jogador por um robô independente
+- [x] Mecha ampliado preto/vermelho com peças vinculadas às animações do jogador (código atualizado; requer teste no jogo)
+- [ ] Entidade robô independente e transformação animada completa
 - [ ] HUD de energia/munição
-- [ ] Armas/modelos próprios, efeitos sonoros, voo e crafting
+- [ ] Modelos próprios de armas, efeitos sonoros, voo e crafting
 
-**Importante:** esta é uma atualização do código-fonte. A compilação e o teste em Minecraft/Forge ainda precisam ser feitos no computador de desenvolvimento; não foi gerado um JAR testado nesta atualização.
+**Importante:** esta atualização altera o código-fonte. A compilação e o teste em Minecraft/Forge ainda precisam ser feitos no computador de desenvolvimento; não foi gerado um JAR testado nesta atualização.
