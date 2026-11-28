@@ -32,7 +32,6 @@ public class MechaEntity extends PathfinderMob {
         // The pilot controls movement.
     }
 
-    @Override
     public boolean canBeControlledByRider() {
         return true;
     }
