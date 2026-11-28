@@ -13,70 +13,85 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Renders the B1GZERAA armor attached to the animated vanilla player model parts.
- * Each armor section inherits the matching body-part rotation, so arms and legs
- * follow the player's movement instead of remaining in a rigid vertical pose.
- */
+/** Large black-and-red combat mecha, attached to the player's animated body parts. */
 @Mod.EventBusSubscriber(modid = MechaMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class MechaRenderEvents {
-    private static final ResourceLocation ARMOR_TEXTURE =
+    private static final ResourceLocation MECHA_TEXTURE =
             new ResourceLocation(MechaMod.MOD_ID, "textures/entity/mecha_armor.png");
+    private static final float MECHA_SCALE = 1.55F;
 
     private MechaRenderEvents() {}
+
+    @SubscribeEvent
+    public static void beforePlayerRender(RenderPlayerEvent.Pre event) {
+        if (MechaClientState.isActive(event.getEntity().getUUID())) {
+            event.getRenderer().getModel().setAllVisible(false);
+        }
+    }
 
     @SubscribeEvent
     public static void renderPlayer(RenderPlayerEvent.Post event) {
         if (!MechaClientState.isActive(event.getEntity().getUUID())) return;
 
         PlayerModel<?> model = event.getRenderer().getModel();
-        PoseStack poseStack = event.getPoseStack();
         VertexConsumer buffer = event.getMultiBufferSource()
-                .getBuffer(RenderType.entityCutoutNoCull(ARMOR_TEXTURE));
+                .getBuffer(RenderType.entityCutoutNoCull(MECHA_TEXTURE));
         int light = event.getPackedLight();
 
-        // Head armor and red front visor follow head rotation.
-        renderPart(poseStack, model.head, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -4.45F, -8.45F, -4.45F, 4.45F, 0.35F, 4.45F, 185, 185, 185);
-            cube(out, pose, packedLight, -2.8F, -5.5F, -4.62F, 2.8F, -3.1F, -4.35F, 255, 35, 35);
+        // Head and red optical visor follow the player's head rotation.
+        renderPart(event.getPoseStack(), model.head, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -4.8F, -9.0F, -4.8F, 4.8F, 1.0F, 4.8F, 34, 37, 43);
+            cube(out, pose, packedLight, -3.2F, -5.8F, -5.15F, 3.2F, -3.0F, -4.85F, 245, 25, 35);
+            cube(out, pose, packedLight, -5.2F, -7.0F, -3.8F, -4.5F, -1.0F, 3.8F, 68, 71, 78);
+            cube(out, pose, packedLight, 4.5F, -7.0F, -3.8F, 5.2F, -1.0F, 3.8F, 68, 71, 78);
         });
 
-        // Chest, back and reactor are attached to the torso.
-        renderPart(poseStack, model.body, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -4.55F, -0.35F, -2.75F, 4.55F, 12.25F, 2.75F, 155, 155, 155);
-            cube(out, pose, packedLight, -3.3F, 1.0F, -2.98F, 3.3F, 8.7F, -2.78F, 205, 205, 205);
-            cube(out, pose, packedLight, -0.65F, 2.0F, -3.12F, 0.65F, 7.2F, -2.96F, 255, 30, 30);
-            cube(out, pose, packedLight, -3.2F, 9.0F, -2.95F, 3.2F, 11.7F, -2.75F, 190, 35, 35);
+        // Broad chest, reactor core and rear power unit follow torso rotation.
+        renderPart(event.getPoseStack(), model.body, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -5.4F, -1.0F, -3.6F, 5.4F, 12.5F, 3.6F, 37, 40, 47);
+            cube(out, pose, packedLight, -4.3F, 0.0F, -4.0F, 4.3F, 9.5F, -3.65F, 66, 69, 76);
+            cube(out, pose, packedLight, -1.1F, 1.8F, -4.25F, 1.1F, 8.0F, -4.0F, 245, 25, 35);
+            cube(out, pose, packedLight, -3.5F, 9.3F, -3.9F, 3.5F, 12.0F, -3.6F, 180, 25, 34);
+            cube(out, pose, packedLight, -4.2F, 1.0F, 3.5F, 4.2F, 9.5F, 6.5F, 24, 27, 33);
+            cube(out, pose, packedLight, -3.3F, 2.0F, 6.5F, -1.7F, 7.5F, 7.2F, 165, 25, 34);
+            cube(out, pose, packedLight, 1.7F, 2.0F, 6.5F, 3.3F, 7.5F, 7.2F, 165, 25, 34);
         });
 
-        // Shoulder guards and arm plates inherit arm swing and rotation.
-        renderPart(poseStack, model.rightArm, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -3.5F, -2.5F, -2.9F, 1.5F, 3.2F, 2.9F, 175, 175, 175);
-            cube(out, pose, packedLight, -3.35F, 3.0F, -2.55F, 1.35F, 9.8F, 2.55F, 145, 145, 145);
-            cube(out, pose, packedLight, -3.5F, 7.0F, -2.75F, 1.5F, 9.5F, -2.55F, 200, 35, 35);
+        // Oversized shoulder blocks, upper arms and forearm armor articulate with the arms.
+        renderPart(event.getPoseStack(), model.rightArm, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -4.2F, -3.0F, -3.4F, 2.0F, 3.5F, 3.4F, 70, 73, 80);
+            cube(out, pose, packedLight, -3.8F, 2.8F, -3.0F, 1.8F, 7.5F, 3.0F, 43, 46, 53);
+            cube(out, pose, packedLight, -3.8F, 7.0F, -3.2F, 1.8F, 10.5F, 3.2F, 57, 60, 67);
+            cube(out, pose, packedLight, -4.0F, 8.0F, -3.35F, 2.0F, 10.0F, -3.05F, 205, 25, 35);
         });
-        renderPart(poseStack, model.leftArm, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -1.5F, -2.5F, -2.9F, 3.5F, 3.2F, 2.9F, 175, 175, 175);
-            cube(out, pose, packedLight, -1.35F, 3.0F, -2.55F, 3.35F, 9.8F, 2.55F, 145, 145, 145);
-            cube(out, pose, packedLight, -1.5F, 7.0F, -2.75F, 3.5F, 9.5F, -2.55F, 200, 35, 35);
+        renderPart(event.getPoseStack(), model.leftArm, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -2.0F, -3.0F, -3.4F, 4.2F, 3.5F, 3.4F, 70, 73, 80);
+            cube(out, pose, packedLight, -1.8F, 2.8F, -3.0F, 3.8F, 7.5F, 3.0F, 43, 46, 53);
+            cube(out, pose, packedLight, -1.8F, 7.0F, -3.2F, 3.8F, 10.5F, 3.2F, 57, 60, 67);
+            cube(out, pose, packedLight, -2.0F, 8.0F, -3.35F, 4.0F, 10.0F, -3.05F, 205, 25, 35);
         });
 
-        // Thigh and shin armor follow leg animation independently.
-        renderPart(poseStack, model.rightLeg, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -2.25F, 0.0F, -2.35F, 2.25F, 6.5F, 2.35F, 165, 165, 165);
-            cube(out, pose, packedLight, -2.15F, 6.0F, -2.5F, 2.15F, 12.0F, 2.5F, 145, 145, 145);
-            cube(out, pose, packedLight, -2.3F, 7.0F, -2.72F, 2.3F, 8.0F, -2.48F, 220, 35, 35);
+        // Thigh plates and lower legs remain independently animated.
+        renderPart(event.getPoseStack(), model.rightLeg, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -2.8F, -0.5F, -2.8F, 2.8F, 6.5F, 2.8F, 57, 60, 67);
+            cube(out, pose, packedLight, -2.7F, 5.5F, -3.0F, 2.7F, 12.0F, 3.0F, 38, 41, 48);
+            cube(out, pose, packedLight, -2.8F, 7.0F, -3.2F, 2.8F, 8.0F, -3.0F, 210, 25, 35);
         });
-        renderPart(poseStack, model.leftLeg, buffer, light, (out, pose, packedLight) -> {
-            cube(out, pose, packedLight, -2.25F, 0.0F, -2.35F, 2.25F, 6.5F, 2.35F, 165, 165, 165);
-            cube(out, pose, packedLight, -2.15F, 6.0F, -2.5F, 2.15F, 12.0F, 2.5F, 145, 145, 145);
-            cube(out, pose, packedLight, -2.3F, 7.0F, -2.72F, 2.3F, 8.0F, -2.48F, 220, 35, 35);
+        renderPart(event.getPoseStack(), model.leftLeg, buffer, light, (out, pose, packedLight) -> {
+            cube(out, pose, packedLight, -2.8F, -0.5F, -2.8F, 2.8F, 6.5F, 2.8F, 57, 60, 67);
+            cube(out, pose, packedLight, -2.7F, 5.5F, -3.0F, 2.7F, 12.0F, 3.0F, 38, 41, 48);
+            cube(out, pose, packedLight, -2.8F, 7.0F, -3.2F, 2.8F, 8.0F, -3.0F, 210, 25, 35);
         });
+
+        // Restore vanilla model visibility for subsequent render passes.
+        model.setAllVisible(true);
     }
 
     private static void renderPart(PoseStack stack, ModelPart part, VertexConsumer buffer, int light, PartRenderer renderer) {
         stack.pushPose();
         part.translateAndRotate(stack);
+        // Enlarge each articulated section around its own joint to form a taller, heavier robot.
+        stack.scale(MECHA_SCALE, MECHA_SCALE, MECHA_SCALE);
         renderer.render(buffer, stack.last(), light);
         stack.popPose();
     }
