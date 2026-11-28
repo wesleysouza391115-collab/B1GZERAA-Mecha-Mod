@@ -1,16 +1,16 @@
 # B1GZERAA Mecha — Minecraft 1.20.1 / Forge 47
 
-**Código-fonte v0.2.0.** Esta versão amplia o conjunto visual para formar um mecha de combate preto e vermelho, com silhueta mais larga, cabeça blindada, visor vermelho, peitoral reforçado, mochila de energia, ombreiras, braços e pernas maiores. As peças continuam vinculadas às partes animadas do jogador, então acompanham os movimentos da cabeça, braços e pernas.
-
-**Nota técnica:** nesta etapa o robô é renderizado sobre o jogador em escala ampliada; ainda não é uma entidade independente que anda separada do jogador. A substituição completa por uma entidade própria e a animação de transformação ficam para uma próxima etapa.
+**Código-fonte v0.3.0 (em desenvolvimento).** O projeto agora possui uma entidade de robô independente e montável, com modelo articulado próprio, dimensões maiores que as de um jogador e blindagem usando a textura do mod.
 
 ## Controles padrão
-- **R** — ativar/desativar modo Mecha
-- **G** — canhão (projétil; recarga de 8 ticks)
-- **H** — míssil (bola de fogo; recarga de 40 ticks)
+- **R** — entrar/sair do mecha
+- **WASD** — movimentar o robô
+- **Espaço** — salto
+- **G** — disparar canhão
+- **H** — disparar míssil
 - Controles podem ser remapeados nas configurações do Minecraft.
 
-As armas só funcionam enquanto o modo Mecha está ativado. Os cooldowns são verificados no servidor.
+O mecha é criado e controlado no servidor. As armas só funcionam enquanto o jogador estiver pilotando o robô; os cooldowns são verificados no servidor.
 
 ## Requisitos
 - Minecraft Java **1.20.1**
@@ -26,15 +26,13 @@ C:\Gradle\gradle-8.8\bin\gradle.bat clean build
 O JAR será criado em `build/libs/`. Copie o JAR para a pasta `mods` da instância Forge 1.20.1.
 
 ## Estado do projeto
-- [x] Projeto Forge e metadados
-- [x] Packet client/server para ações
-- [x] Teclas configuráveis (R/G/H)
-- [x] Modo de combate e efeitos
+- [x] Entidade independente de mecha, montável e sincronizada pelo Forge
+- [x] Modelo 3D articulado de cabeça, tronco, braços e pernas
+- [x] Teclas R/G/H
+- [x] Movimento básico do piloto e salto
 - [x] Protótipos de canhão e míssil
-- [x] Cooldowns server-side
-- [x] Mecha ampliado preto/vermelho com peças vinculadas às animações do jogador (código atualizado; requer teste no jogo)
-- [ ] Entidade robô independente e transformação animada completa
-- [ ] HUD de energia/munição
-- [ ] Modelos próprios de armas, efeitos sonoros, voo e crafting
+- [ ] Animação visual de transformação (entrada/saída)
+- [ ] Textura militar final revisada no jogo
+- [ ] HUD de energia/munição, efeitos sonoros e balanceamento
 
-**Importante:** esta atualização altera o código-fonte. A compilação e o teste em Minecraft/Forge ainda precisam ser feitos no computador de desenvolvimento; não foi gerado um JAR testado nesta atualização.
+**Importante:** o código foi atualizado no GitHub, mas ainda precisa passar pela compilação e pelo teste dentro do Minecraft/Forge. Não considere este código um JAR pronto até esses testes terminarem.

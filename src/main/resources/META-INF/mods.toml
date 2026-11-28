@@ -7,7 +7,7 @@ modId="b1gzeraa_mecha"
 version="${file.jarVersion}"
 displayName="B1GZERAA Mecha"
 authors="B1GZERAA"
-description='''Transform into a combat robot with powered abilities and weapons.'''
+description='''Pilot a large, rideable black and red combat mecha with weapons.'''
 
 [[dependencies.b1gzeraa_mecha]]
 modId="forge"
