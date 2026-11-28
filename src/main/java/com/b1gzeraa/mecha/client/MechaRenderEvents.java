@@ -28,8 +28,7 @@ public final class MechaRenderEvents {
 
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
-        // Align the armor with the standard  player model (24 model units = 1.5 blocks).
-        poseStack.translate(0.0D, -1.5D, 0.0D);
+        // Render in the player's model coordinate space; do not shift armor below the feet.
 
         VertexConsumer buffer = event.getMultiBufferSource()
                 .getBuffer(RenderType.entityCutoutNoCull(ARMOR_TEXTURE));
