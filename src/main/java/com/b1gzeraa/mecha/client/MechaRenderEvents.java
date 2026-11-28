@@ -18,7 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = MechaMod.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class MechaRenderEvents {
     private static final ResourceLocation ARMOR_TEXTURE =
-            new ResourceLocation("minecraft", "textures/block/netherite_block.png");
+            new ResourceLocation("b1gzeraa_mecha", "textures/entity/mecha_armor.png");
 
     private MechaRenderEvents() {}
 
