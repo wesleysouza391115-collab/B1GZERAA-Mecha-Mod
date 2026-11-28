@@ -1,7 +1,7 @@
 package com.b1gzeraa.mecha;
 
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(MechaMod.MOD_ID)
@@ -10,6 +10,7 @@ public class MechaMod {
 
     public MechaMod() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        MechaEntities.register(modBus);
         MechaNetwork.register();
         MechaKeys.register(modBus);
     }
