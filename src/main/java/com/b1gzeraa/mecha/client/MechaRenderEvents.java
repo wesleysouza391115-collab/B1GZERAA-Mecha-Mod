@@ -28,7 +28,9 @@ public final class MechaRenderEvents {
 
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
-        // Render in the player's model coordinate space; do not shift armor below the feet.
+        // Convert vanilla model coordinates (head at negative Y, feet at +24) to world space.
+        poseStack.translate(0.0D, 1.5D, 0.0D);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
 
         VertexConsumer buffer = event.getMultiBufferSource()
                 .getBuffer(RenderType.entityCutoutNoCull(ARMOR_TEXTURE));
