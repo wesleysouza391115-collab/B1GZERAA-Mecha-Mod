@@ -45,7 +45,7 @@ public class MechaEntity extends PathfinderMob {
 
     @Override
     public double getPassengersRidingOffset() {
-        return getBbHeight() * 0.82D;
+        return 0.55D;
     }
 
     @Override

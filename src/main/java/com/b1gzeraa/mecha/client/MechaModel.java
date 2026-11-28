@@ -34,7 +34,7 @@ public class MechaModel extends EntityModel<MechaEntity> {
                 CubeListBuilder.create().texOffs(0, 0).addBox(-7, -13, -4, 14, 16, 8)
                         .texOffs(0, 25).addBox(-8, -11, -4.5F, 16, 5, 9)
                         .texOffs(50, 0).addBox(-4, -10, -5, 8, 9, 1),
-                PartPose.offset(0, 2, 0));
+                PartPose.offset(0, 9, 0));
         body.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(0, 32).addBox(-4, -8, -4, 8, 8, 8)
                         .texOffs(32, 32).addBox(-3, -5, -4.6F, 6, 2, 1)
@@ -51,11 +51,11 @@ public class MechaModel extends EntityModel<MechaEntity> {
         root.addOrReplaceChild("right_leg",
                 CubeListBuilder.create().texOffs(54, 0).addBox(-3.5F, 0, -4, 7, 15, 8)
                         .texOffs(54, 24).addBox(-4, 10, -5, 8, 5, 10),
-                PartPose.offset(-4, 2, 0));
+                PartPose.offset(-4, 9, 0));
         root.addOrReplaceChild("left_leg",
                 CubeListBuilder.create().texOffs(54, 0).mirror().addBox(-3.5F, 0, -4, 7, 15, 8).mirror(false)
                         .texOffs(54, 24).mirror().addBox(-4, 10, -5, 8, 5, 10).mirror(false),
-                PartPose.offset(4, 2, 0));
+                PartPose.offset(4, 9, 0));
         return LayerDefinition.create(mesh, 64, 64);
     }
 

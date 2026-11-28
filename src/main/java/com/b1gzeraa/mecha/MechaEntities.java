@@ -15,7 +15,7 @@ public final class MechaEntities {
     public static final RegistryObject<EntityType<MechaEntity>> MECHA =
             TYPES.register("combat_mecha", () -> EntityType.Builder
                     .of(MechaEntity::new, MobCategory.MISC)
-                    .sized(1.65F, 3.5F)
+                    .sized(1.65F, 2.5F)
                     .clientTrackingRange(12)
                     .updateInterval(2)
                     .build("combat_mecha"));
